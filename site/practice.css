@@ -1,0 +1,135 @@
+/* Classroom controls travel with a video that has actually started. */
+#tvControls{display:none}
+#filmUnit.following #tvControls{
+ display:flex;align-items:center;background:#011c42;color:#fff;border-radius:25px;
+ box-shadow:0 4px 16px #001d4536;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:12px;z-index:36;
+ padding:4px;gap:4px;border:1px solid #ffffff4d
+}
+#tvControls button{font-size:13px;font-weight:800;min-height:38px;min-width:38px;border-radius:40px}
+#tvControls button:focus-visible{outline-offset:0}
+#tvControls .tvReturn{padding:0 8px}
+#tvControls .tvToggle{color:var(--navy);background:var(--gold)}
+#tvControls button:hover{background:#fff;color:var(--navy)}
+#tvControls .tvStop{border:1px solid #ffffff40}
+html:has(.following){scroll-padding-bottom:80px}
+#tvControls button{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+#tvControls .tvSize{display:none}
+@media(min-width:1060px) and (min-height:660px){
+ #tvControls .tvSize{display:inline-flex}
+ #filmUnit:not(.slim) .tvSize path{d:path("M5 12h14")}
+ body:has(#filmUnit.following:not(.slim)) #challenge .pad>div:first-child{align-self:start;margin-top:-32px}
+
+ #filmUnit.following:not(.slim){
+  position:fixed;left:18px!important;top:auto!important;bottom:16px;
+  width:clamp(260px,23vw,352px)!important;height:249px!important;
+  border:1px solid #ffffff3d;background:var(--dark);box-shadow:0 12px 36px #0019393b;z-index:31;
+ }
+ #filmUnit.following:not(.slim) #screen{height:200px;border-radius:0}
+ #filmUnit.following:not(.slim) .audioRow{padding:0}
+ #filmUnit.following:not(.slim) .audioRow>:not(#tvControls){display:none}
+ #filmUnit.following:not(.slim) #tvControls{position:static;border:0;box-shadow:none;width:100%;padding:4px 8px;justify-content:space-between}
+ #filmUnit.following:not(.slim) #tvControls .tvReturn{flex:1}
+}
+@media(max-width:1059px){
+ .following #tvControls{max-width:calc(100% - 64px)}
+ body:has(.following) footer{padding-bottom:74px}
+}
+/* A single score panel stays with each question, including on small screens. */
+.quizWrap{min-width:0}
+.gamePanel{position:relative;background:var(--paper);border:2px solid var(--navy);border-radius:24px;box-shadow:6px 7px var(--navy)}
+.roundBar{background:var(--navy);padding:18px 6% 22px;border-radius:20px 20px 0 0;color:white}
+.scorebar{margin:0 0 14px;max-width:none;font-size:16px;letter-spacing:-.03em}
+#score{display:flex;gap:6px;align-items:center;font-weight:800}
+#score svg{color:var(--gold);width:18px}
+#steps{gap:9px;max-width:none}
+#steps i{display:flex;min-width:0;gap:4px;height:34px;align-items:center;justify-content:center;background:#294876;color:white;border-radius:9px;font-size:16px;font-style:normal;font-weight:800;transition:background .24s,transform .24s}
+#steps i.current{outline:2px solid #ffcb31;outline-offset:2px;background:#174893;transform:translateY(-1px)}
+#steps .yes{background:#007457}
+#steps .no{background:#b72737}
+#steps i span{font-size:14px;line-height:1}
+#quiz{border:0;background:none;box-shadow:none;padding:clamp(18px,2vw,32px) 6%;border-radius:0 0 21px 21px}
+#quiz h3{margin:8px 0 18px;font-size:clamp(32px,3vw,46px);line-height:1.1}
+#quiz .options{gap:12px;margin-bottom:6px}
+#quiz .options button{border:1.5px solid #c7d3e3;box-shadow:0 3px #d3deea;min-width:0;transition:background .18s,box-shadow .18s,transform .16s,color .2s}
+#quiz .options button:before{background:#e8eef7;color:#153660}
+#quiz .options button:hover:enabled{background:#fff2bd;border-color:#c48b00;box-shadow:0 4px #e6b530;transform:translateY(-2px)}
+#quiz .options button:active:enabled{transform:translateY(2px);box-shadow:none}
+#quiz .options button:disabled{opacity:1;-webkit-text-fill-color:currentColor}
+#quiz .options button.right{background:#087653;border-color:#087653;color:#fff;box-shadow:0 3px #00533a;animation:scoreHit .4s ease}
+#quiz .options button.wrong{background:#b62436;border-color:#b62436;color:#fff;box-shadow:0 3px #861929;animation:miss .32s ease}
+#quiz .options button.right:before,#quiz .options button.wrong:before{background:#ffffff29;color:white;display:grid;font-size:16px;content:'✓'}
+#quiz .options button.wrong:before{content:'×'}
+#quiz .options button:disabled:not(.wrong,.right){background:#eff0ed;color:#58657a;border-color:#dee3e6;box-shadow:none}
+#quiz .helpers{margin-top:16px}
+#quiz[data-outcome] .helpers{margin-top:9px}
+#quiz .reward{position:relative;border:1px solid #93d4b7;background:#e1f7e9;border-radius:16px;padding:16px 18px;margin-top:10px;animation:reward .45s cubic-bezier(.2,.95,.35,1.25);transform-origin:center bottom;color:#005336}
+.rewardHead{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.rewardHead b{font-size:clamp(15px,1.25vw,19px);letter-spacing:-.04em;line-height:1.3;font-weight:800}
+.rewardHead strong{background:#006948;color:#fff;font-size:12px;white-space:nowrap;border-radius:18px;padding:5px 10px}
+#quiz .reward p{margin:7px 0 12px;font-size:14px;line-height:1.45}
+#quiz .reward .btn{margin:0;width:100%;justify-content:center;gap:10px}
+#quiz .reward .btn:hover{background:#174893}
+#quiz[data-outcome=miss] .reward{background:#fff1e4;border-color:#efbf9c;color:#8c3223}
+#quiz[data-outcome=miss] strong{background:#9f3b21}
+.again{display:flex;justify-content:space-between;gap:5px}
+.shower{position:absolute;left:50%;top:0;pointer-events:none}
+.shower i{position:absolute;width:7px;height:11px;background:#f44038;border-radius:2px;animation:scatter .85s var(--d) cubic-bezier(.1,.65,.4,1) both}
+.shower i:nth-child(3n){background:#1464cc;width:8px;height:8px;border-radius:100%}
+.shower i:nth-child(3n+1){background:#ffb300}
+@keyframes scatter{0%{opacity:0;transform:translate(0,14px)}15%{opacity:1}75%{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(325deg)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 32px)) rotate(410deg)}}
+@keyframes reward{from{opacity:0;transform:translateY(12px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes scoreHit{45%{transform:scale(1.04)}}
+@keyframes miss{25%{transform:translateX(-4px)}65%{transform:translateX(4px)}}
+@media(max-width:1059px){
+ .gamePanel{box-shadow:4px 5px var(--navy)}
+ #quiz .options button{font-size:14px;line-height:1.25;padding:12px 9px;gap:8px;min-height:54px}
+ #quiz .reward{padding:12px}
+ .rewardHead strong{font-size:11px}
+ .again button{font-size:14px}
+}
+@media(max-width:740px){
+ #challenge .pad{gap:12px}
+ .quizWrap{margin-top:clamp(62px,18vw,84px)}
+ .roundBar{padding:14px 5% 18px}
+ .scorebar{margin-bottom:11px;font-size:15px}
+ #steps{gap:8px}
+ #steps i{height:30px;gap:2px;font-size:14px}
+ #steps i span{font-size:11px}
+ #quiz{padding:16px 5% 18px}
+ #quiz h3{margin:6px 0 14px;font-size:30px}
+ #quiz .options{gap:10px}
+ #quiz .options button{font-size:13px;padding:9px 7px;gap:6px;min-height:51px}
+ #quiz .options button:before{min-width:21px;height:23px}
+ #quiz .helpers{margin-top:9px}
+ #quiz .reward{margin-top:3px}
+ #quiz .reward p{font-size:13px}
+ .rewardHead b span{display:block}
+ #quiz .btn{font-size:14px}
+}
+@media(max-width:380px){
+ #steps{gap:6px}
+ #quiz .options button:before{min-width:17px}
+ #quiz .options button{font-size:12px}
+ #quiz .btn{font-size:12px}
+ #quiz h3{font-size:27px}
+ #quiz .reward{padding:10px}
+ .again button{font-size:13px}
+}
+.still #quiz *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){#quiz *{animation:none!important;transition:none!important}}
+
+@media(max-width:740px) and (max-height:760px){
+ #quiz[data-outcome] .helpers{display:none}
+ #quiz[data-outcome] .reward{margin-top:15px}
+ #quiz h3{font-size:26px;margin:4px 0 11px}
+ #quiz{padding:11px 4% 13px}
+ .roundBar{padding:9px 5% 12px}
+ .scorebar{font-size:14px;margin-bottom:8px}
+ #steps i{height:24px;font-size:13px}
+ #quiz .options button{min-height:44px;padding:5px 6px}
+ #quiz .reward p{margin:4px 0 6px;line-height:1.34;font-size:12.5px}
+ #quiz .reward .btn{min-height:40px}
+ #quiz .rewardHead b{font-size:14px}
+ #quiz .rewardHead span{display:inline}
+}
+html:has(#challenge:focus-within){scroll-behavior:auto;overflow-anchor:none}

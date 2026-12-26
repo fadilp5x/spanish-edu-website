@@ -1,0 +1,16 @@
+# Milagrós Spanish Academy
+
+[Live site](https://milagros-spanish-academy.vercel.app/) · [Vercel project](https://vercel.com/fadilp5xs-projects/milagros-spanish-academy)
+
+## Run locally
+
+From the extracted folder, run `python3 -m http.server 8080 -d site` and open http://localhost:8080. The site directory is the deployment root. No package install, build or private key is required. Use HTTP locally for YouTube embeds. Keep the included font licenses and animation credits.
+
+## What to edit
+
+- In site/index.html, update the office, staff, courses, FAQ, social links and metadata. In site/app.js, update films, clips, questions and stories. The phone number is present in both files. Keep its country code. The Instagram link was supplied by the academy team. Facebook links directly to the page reached via their existing share link.
+- style.css contains the base design and launch.css defines the character and responsive layouts. fiesta.css styles the flag opening, floating letters, consultation controls, classroom player, poster carousel and windmills. practice.css covers the floating player controls and quiz. The student characters use the transparent study.webp sheet. Only the hero and decorative student cutouts are illustrations. Portraits, posters, student reviews and channel thumbnails use academy materials.
+- Each film or short uses its YouTube video ID as its local thumbnail filename. Change the first film’s preview in index.html as well. When more than half of the player is visible after the intro, the 57-second workshop requests playback with sound. On desktop, the same player moves from the hero into the classroom section as visitors scroll. After playback starts, scrolling down keeps the same video loaded. Larger screens show a floating player with a minimise button. On small screens, only the controls follow the visitor. Opening another video pauses the class to avoid competing sound. On shorter phones, scroll to the classroom. If the browser blocks autoplay, use Hear the class or the YouTube play control. The 31-second interaction is the second film. Select any of the five thumbnails for playback or follow the YouTube link. The browser may restrict autoplay. Pause motion and reduced motion both disable automatic playback.
+- The site uses the academy’s two supplied films, three more films and eighteen short lessons. The social cards use academy images and point to channel destinations. They are static previews, not live feeds. There is no unverified star rating.
+- The Spanish quiz runs in the visitor’s browser. Every round uses six questions from a bank of eighteen. Try again repeats the same round. New words draws six different expressions and shuffles their choices. Each correct answer counts once. The Listen control depends on a Spanish voice on the device. The WhatsApp booking button on the results screen creates an editable draft with the score out of six and a request for available consultation times. No enquiry is sent automatically.
+- If changing the domain, update the canonical, structured data, and Open Graph and Twitter image URLs in index.html. Replace media/preview.jpg at 1200 × 630 and increment the version on the two image tags to refresh cached previews.
